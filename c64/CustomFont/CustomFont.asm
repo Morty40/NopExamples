@@ -1,4 +1,4 @@
-; Font.asm
+; CustomFont.asm
 ; Set a custom font
 ; (c) Morten Perriard 2026
 
