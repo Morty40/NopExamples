@@ -1,27 +1,6 @@
-; RNG.asm
+; Rng.asm
 ; Pseudo random number generator
 ; (c) Morten Perriard 2026
-
-			; BASIC start
-			@basic.start()
-			@basic.sys(2026, start)
-			@basic.end()
-			
-SCREEN		= $0400
-			
-start:
-			; seed the RNG
-			lda #42
-			jsr rngSeed
-			
-			; generate random chars on screen
-			ldx #0
-_0:
-			jsr rngNext
-			sta SCREEN,x
-			inx
-			bne _0
-			rts
 
 ; AX+ Tinyrand8
 ; https://codebase64.net/doku.php?id=base:ax_tinyrand8
