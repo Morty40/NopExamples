@@ -1,6 +1,7 @@
 """Unit tests for the random number generators: TinyRand8.asm, Galois8.asm and XorShift16.asm."""
 
 import os
+import tempfile
 import unittest
 
 import nopa
@@ -64,12 +65,23 @@ class XorShift16:
 # --- 6502 simulation ---------------------------------------------------------
 
 class Simulator:
-    """A generator's 6502 code, assembled with nopa and run in py65, with the same seed and next
+    """An RNG's 6502 code, assembled with nopa and run in py65, with the same seed and next
     as the reference."""
     CALL = 0xfff0 # where a jsr to the routine is put, to call it
 
+    # The RNG modules are .optional, so they are only assembled when used: the program the test
+    # assembles imports one, as Main.asm does, and uses seed and next
+    PROGRAM = """
+            .import "{source}", "rng"
+            .word rng.seed, rng.next
+"""
+
     def __init__(self, source):
-        context = nopa.assembleFile(os.path.join(HERE, source), target='c64')
+        with tempfile.TemporaryDirectory() as folder:
+            program = os.path.join(folder, 'program.asm')
+            with open(program, 'w') as f:
+                f.write(self.PROGRAM.format(source=os.path.join(HERE, source)))
+            context = nopa.assembleFile(program, target='c64')
         assert not context.errors, context.errors
         self.labels = context.symbols
         self.mpu = MPU()
@@ -89,23 +101,23 @@ class Simulator:
 
     def seed(self, value):
         self.mpu.a = value
-        self.call(self.labels['seed'])
+        self.call(self.labels['rng.seed'])
 
     def next(self):
-        self.call(self.labels['next'])
+        self.call(self.labels['rng.next'])
         return self.mpu.a
 
 
-def numbers(generator, value, count):
-    """The first count random numbers from generator after seeding with value."""
-    generator.seed(value)
-    return [generator.next() for _ in range(count)]
+def numbers(rng, value, count):
+    """The first count random numbers from rng after seeding with value."""
+    rng.seed(value)
+    return [rng.next() for _ in range(count)]
 
 
 # --- Tests -------------------------------------------------------------------
 
-class GeneratorTests:
-    """The tests for one generator: its 6502 code in source against its reference implementation."""
+class RngTests:
+    """The tests for one RNG: its 6502 code in source against its reference implementation."""
     source = None
     reference = None
 
@@ -122,17 +134,17 @@ class GeneratorTests:
         self.assertEqual(numbers(self.simulator, 42, 2000), numbers(self.reference(), 42, 2000))
 
 
-class TestTinyRand8(GeneratorTests, unittest.TestCase):
+class TestTinyRand8(RngTests, unittest.TestCase):
     source = 'TinyRand8.asm'
     reference = TinyRand8
 
 
-class TestGalois8(GeneratorTests, unittest.TestCase):
+class TestGalois8(RngTests, unittest.TestCase):
     source = 'Galois8.asm'
     reference = Galois8
 
 
-class TestXorShift16(GeneratorTests, unittest.TestCase):
+class TestXorShift16(RngTests, unittest.TestCase):
     source = 'XorShift16.asm'
     reference = XorShift16
 

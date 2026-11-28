@@ -20,6 +20,8 @@
 ; $1d, $2b, $2d, $4d, $5f, $63, $65, $69, $71, $87, $8d, $a9, $c3, $cf, $e7, $f5
 FEEDBACK = $1d
 
+            .optional           ; only assembled if seed or next is used
+
 ; Seed the RNG with value in a
 seed:
             sta state
@@ -38,3 +40,5 @@ _eor:
 _done:
             sta state
             rts
+
+            .end

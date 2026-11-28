@@ -18,6 +18,8 @@
 ; the high byte of the state after seeding, not 0, so the state can't be 0
 SEED_HIGH = $a5
 
+            .optional           ; only assembled if seed or next is used
+
 ; Seed the RNG with value in a
 seed:
             sta stateLo
@@ -43,3 +45,5 @@ next:
 ; the state, x, not 0
 stateLo:    .byte 1
 stateHi:    .byte SEED_HIGH
+
+            .end

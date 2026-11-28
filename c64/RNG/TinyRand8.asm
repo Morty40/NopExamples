@@ -20,6 +20,8 @@
 SEED_MAGIC1 = 217
 SEED_MAGIC2 = 21263
 
+            .optional           ; only assembled if seed or next is used
+
 ; Seed the RNG with value in a
 seed:
             pha
@@ -44,3 +46,5 @@ a1 = _+1
             adc a1
             sta a1          ; a1 = a1 + b1 + carry
             rts
+
+            .end
