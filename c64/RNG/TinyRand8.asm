@@ -8,6 +8,14 @@
 ; 59748 states before repeating, and every seed starts on that same cycle
 ; b1 = (b1 << 1) ^ a1, a1 = a1 + b1 + carry, and a1 is the random number
 
+; Cycles: next takes 24 cycles, 30 with the jsr. seed takes 31
+; Bytes: 33 in all, seed 18 and next 15. The 2 bytes of state are operands in next
+; Quality: good for its size. Every value comes 213 to 246 times per period, the
+; bits are balanced, and a number says little about the next one (correlation -0.02).
+; The weak spot is just after seeding: seeds 0-255 give only 60 different first
+; numbers, and seeds next to each other often start alike. Call next a few times
+; after seed if the first numbers matter
+
 ; constants 217 and 21263 have been derived by simulation
 SEED_MAGIC1 = 217
 SEED_MAGIC2 = 21263

@@ -12,4 +12,4 @@ vice: all
 	x64sc -moncommands Main.vmc -autostartprgmode 1 -autostart Main.prg
 
 test:
-	python3 RngTest.py
+	../../.venv/bin/python RngTest.py
