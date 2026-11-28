@@ -3,7 +3,7 @@ all: Main.prg
 %.prg: %.asm
 	nopa $< -o $@ --vice $(basename $@).vmc -t c64
 
-Main.prg: TinyRand8.asm
+Main.prg: TinyRand8.asm Galois8.asm XorShift16.asm
 
 clean:
 	rm -f *.prg *.vmc
