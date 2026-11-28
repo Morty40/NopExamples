@@ -23,4 +23,4 @@ _0:
 			bne _0
 			rts
 
-			.import "Rng.asm", "rng"
+			.import "TinyRand8.asm", "rng"
