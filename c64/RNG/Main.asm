@@ -12,15 +12,15 @@ SCREEN		= $0400
 start:
 			; seed the RNG
 			lda #42
-			jsr rngSeed
+			jsr rng.seed
 
 			; generate random chars on screen
 			ldx #0
 _0:
-			jsr rngNext
+			jsr rng.next
 			sta SCREEN,x
 			inx
 			bne _0
 			rts
 
-			.import "Rng.asm"
+			.import "Rng.asm", "rng"

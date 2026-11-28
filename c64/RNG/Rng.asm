@@ -7,30 +7,30 @@
 ; A fast 8-bit random generator with an internal 16bit state
 
 ; constants 217 and 21263 have been derived by simulation
-RNG_SEED_MAGIC1 = 217
-RNG_SEED_MAGIC2 = 21263
+SEED_MAGIC1 = 217
+SEED_MAGIC2 = 21263
 
 ; Seed the RNG with value in a
-rngSeed:
+seed:
             pha
-            and #RNG_SEED_MAGIC1
+            and #SEED_MAGIC1
             clc
-            adc #lo(RNG_SEED_MAGIC2)
-            sta rngA1
+            adc #lo(SEED_MAGIC2)
+            sta a1
             pla
-            and #255-RNG_SEED_MAGIC1
-            adc #hi(RNG_SEED_MAGIC2)
-            sta rngB1
+            and #255-SEED_MAGIC1
+            adc #hi(SEED_MAGIC2)
+            sta b1
             rts
 
 ; Generate next random number, returned in a
-rngNext:
-rngB1 = _+1
+next:
+b1 = _+1
             lda #31
             asl
-rngA1 = _+1
+a1 = _+1
             eor #53
-            sta rngB1
-            adc rngA1
-            sta rngA1
+            sta b1
+            adc a1
+            sta a1
             rts
